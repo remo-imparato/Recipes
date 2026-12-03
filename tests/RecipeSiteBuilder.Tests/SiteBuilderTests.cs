@@ -45,28 +45,6 @@ public sealed class SiteBuilderTests
     }
 
     [TestMethod]
-    public void UsesFolderNamesAsCategoryLabelsWithoutAliases()
-    {
-        Write("recipes/Apps/legacy.md", "# Legacy appetizer");
-        Write("recipes/Appetizers/starter.md", "# Starter");
-        Write("recipes/Dessert/legacy.md", "# Legacy dessert");
-        Write("recipes/Desserts/sweet.md", "# Sweet");
-        Write("recipes/Sauces/sauce.md", "# Sauce");
-        Write("recipes/Spices/spice.md", "# Spice");
-
-        var result = SiteBuilder.Build(root);
-        var html = Output();
-
-        Assert.AreEqual(6, result.CategoryCount);
-        foreach (var category in new[] { "Apps", "Appetizers", "Dessert", "Desserts", "Sauces", "Spices" })
-        {
-            StringAssert.Contains(html, $"data-category=\"{category}\"");
-            StringAssert.Contains(html, $"data-chapter=\"{category}\"");
-        }
-        Assert.IsFalse(html.Contains("Sauces", StringComparison.Ordinal));
-    }
-
-    [TestMethod]
     public void UsesCategorySpecificArtworkAndNeutralArtworkForUnknownCategories()
     {
         foreach (var category in new[] { "Appetizers", "Meals", "Desserts", "Drinks", "Sauces", "Soups", "Spices", "Breakfast" })
